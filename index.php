@@ -72,14 +72,38 @@ try {
         }
     }
 
+    // Load models & controllers cho user routes
+    if (in_array($act, ['home', '', 'tours', 'tour-detail-page', 'blogs', 'blog-detail-page', 'lien-he'])) {
+        require_once './models/UserTourModel.php';
+        require_once './controllers/UserController.php';
+    }
+
     // 6. ROUTING
     switch ($act) {
-        // ===== DEFAULT HOME =====
+        // ===== FRONTEND ROUTES =====
         case 'home':
         case '':
-            $title = "Trang chủ";
-            $thoiTiet = "Hôm nay trời đẹp";
-            require_once './views/trangchu.php';
+            (new UserController())->home();
+            break;
+
+        case 'tours':
+            (new UserController())->tours();
+            break;
+
+        case 'tour-detail-page':
+            (new UserController())->tourDetail();
+            break;
+
+        case 'blogs':
+            (new UserController())->blogs();
+            break;
+
+        case 'blog-detail-page':
+            (new UserController())->blogDetail();
+            break;
+
+        case 'lien-he':
+            (new UserController())->contact();
             break;
 
         // ===== AUTH ROUTES =====
