@@ -50,8 +50,27 @@ $currentAct = $_GET['act'] ?? 'home';
             </a>
         </nav>
 
-        <button class="sv-menu-toggle" id="sv-menu-toggle" aria-label="Menu">
-            <span></span>
-        </button>
+        <div class="sv-header-actions">
+            <?php if (isset($_SESSION['user_client'])): ?>
+                <div class="sv-user-menu">
+                    <a href="<?= BASE_URL ?>?act=client-profile" class="sv-user-info">
+                        <i class="fas fa-user-circle"></i>
+                        <span><?= htmlspecialchars($_SESSION['user_client']['hoten']) ?></span>
+                    </a>
+                    <a href="<?= BASE_URL ?>?act=client-logout" class="sv-logout-link" title="Đăng xuất">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            <?php else: ?>
+                <div class="sv-auth-links">
+                    <a href="<?= BASE_URL ?>?act=client-login" class="sv-btn-login">Đăng nhập</a>
+                    <a href="<?= BASE_URL ?>?act=client-register" class="sv-btn-register">Đăng ký</a>
+                </div>
+            <?php endif; ?>
+
+            <button class="sv-menu-toggle" id="sv-menu-toggle" aria-label="Menu">
+                <span></span>
+            </button>
+        </div>
     </div>
 </header>

@@ -1696,3 +1696,109 @@ textarea.sv-form-control {
     background: var(--accent);
     transform: translateY(-4px);
 }
+
+/* ===== AUTH & USER MENU ===== */
+.sv-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.sv-auth-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sv-btn-login {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    font-size: 15px;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.scrolled .sv-btn-login {
+    color: var(--text-primary);
+}
+
+.sv-btn-login:hover {
+    color: var(--accent-light);
+}
+
+.scrolled .sv-btn-login:hover {
+    color: var(--primary);
+}
+
+.sv-btn-register {
+    background: var(--accent);
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 10px 20px;
+    border-radius: var(--radius-full);
+    box-shadow: 0 4px 15px rgba(240, 165, 0, 0.3);
+}
+
+.sv-btn-register:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(240, 165, 0, 0.4);
+}
+
+.sv-user-menu {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 6px 6px 6px 15px;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.scrolled .sv-user-menu {
+    background: var(--bg-primary);
+    border-color: var(--border);
+}
+
+.sv-user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.scrolled .sv-user-info {
+    color: var(--primary);
+}
+
+.sv-user-info i {
+    font-size: 20px;
+}
+
+.sv-logout-link {
+    width: 32px;
+    height: 32px;
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+.sv-logout-link:hover {
+    background: #ef4444;
+    color: white;
+    transform: rotate(90deg);
+}
+
+@media (max-width: 991px) {
+    .sv-auth-links {
+        display: none;
+    }
+}

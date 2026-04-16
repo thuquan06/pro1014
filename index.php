@@ -73,9 +73,13 @@ try {
     }
 
     // Load models & controllers cho user routes
-    if (in_array($act, ['home', '', 'tours', 'tour-detail-page', 'blogs', 'blog-detail-page', 'lien-he'])) {
+    if (in_array($act, ['home', '', 'tours', 'tour-detail-page', 'blogs', 'blog-detail-page', 'lien-he', 'client-login', 'client-register', 'client-logout', 'client-profile'])) {
+        require_once './models/BaseModel.php';
         require_once './models/UserTourModel.php';
+        require_once './models/ClientModel.php';
+        require_once './controllers/BaseController.php';
         require_once './controllers/UserController.php';
+        require_once './controllers/ClientAuthController.php';
     }
 
     // 6. ROUTING
@@ -104,6 +108,23 @@ try {
 
         case 'lien-he':
             (new UserController())->contact();
+            break;
+
+        // ===== CLIENT AUTH ROUTES =====
+        case 'client-login':
+            (new ClientAuthController())->login();
+            break;
+
+        case 'client-register':
+            (new ClientAuthController())->register();
+            break;
+
+        case 'client-logout':
+            (new ClientAuthController())->logout();
+            break;
+
+        case 'client-profile':
+            (new ClientAuthController())->profile();
             break;
 
         // ===== AUTH ROUTES =====
